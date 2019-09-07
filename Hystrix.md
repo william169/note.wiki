@@ -9,6 +9,7 @@
 
 Hystrix Dashboard服务监控
 仪表盘图说明
+![Dashboard](https://github.com/william169/note/wiki/images/bd.png)
 
 
 二、SpringCloud Hystrix组件 
