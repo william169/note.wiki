@@ -1,14 +1,15 @@
-一、Hystrix基本介绍
-主页github
+一、Hystrix
 
-内部主流程
-附图
+[https://github.com/Netflix/Hystrix](https://github.com/Netflix/Hystrix)
+
+流程图片
 
 参数说明
 附github地址 blog地址
 
 Hystrix Dashboard服务监控
 仪表盘图说明
+
 
 二、SpringCloud Hystrix组件 
 使用方式
