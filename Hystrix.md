@@ -2,7 +2,7 @@
 
 [https://github.com/Netflix/Hystrix](https://github.com/Netflix/Hystrix)
 
-流程图片
+![Dashboard](https://github.com/william169/note/wiki/images/hystrix-command-flow-chart.png)
 
 参数说明
 附github地址 blog地址
