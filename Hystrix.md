@@ -8,10 +8,11 @@
 * 降级处理
 * 依赖服务不可用导致雪崩效应
 * 监控、报警灯
+雪崩示意图
 
 
 
-
+## 处理主流程
 ![Dashboard](https://github.com/william169/note/wiki/images/hystrix-command-flow-chart.png)
 * 命令封装与执行（命令模式-调用者与实现者解耦-不侵入服务费业务逻辑代码）
 * 结果缓存是否可用
