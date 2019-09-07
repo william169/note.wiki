@@ -1,8 +1,24 @@
-一、Hystrix
+# 一、Hystrix
 
 [https://github.com/Netflix/Hystrix](https://github.com/Netflix/Hystrix)
 
+## 功能说明：
+* 对调用接口服务失败提供保护和控制
+* 快速失败及迅速返回
+* 降级处理
+* 依赖服务不可用导致雪崩效应
+* 监控、报警灯
+
+
+
+
 ![Dashboard](https://github.com/william169/note/wiki/images/hystrix-command-flow-chart.png)
+* 命令封装与执行（命令模式-调用者与实现者解耦-不侵入服务费业务逻辑代码）
+* 结果缓存是否可用
+* 断路器是否打开
+* 是否有资源（**线程池模式-可用线程数或信号量模式-队列是否已满**）
+* 执行业务逻辑
+* 正确返回结果或超时等异常结果
 
 参数说明
 附github地址 blog地址
