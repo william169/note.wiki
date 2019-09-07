@@ -111,7 +111,7 @@ private final HystrixProperty maxQueueSize;
 * 仪表盘图说明
 ![Dashboard](https://github.com/william169/note/wiki/images/bd.png)
 * Turbine 集群监控（多个微服务）
-
+![Turbine](https://github.com/william169/note/wiki/images/ybp.png)
 # 二、SpringCloud Hystrix组件 
 ## 使用方式
 * RestTemplete
@@ -120,6 +120,8 @@ private final HystrixProperty maxQueueSize;
 ## Feign使用方式
 * Feign集成了SpringCloud Ribbon和SpringCloud Hystrix。
 * 如果同时启用Ribbon和Hystrix，需要注意超时配置：
+* 线程池大小设置
+* 超时时间设置
 
 
 
