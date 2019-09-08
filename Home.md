@@ -1,4 +1,4 @@
-# 分享内容
+# 分享学习内容
 * ### [CAP理论](https://github.com/william169/note/wiki/CAP理论)
 * ### [分布式事务方案](https://github.com/william169/note/wiki/%E5%88%86%E5%B8%83%E5%BC%8F%E4%BA%8B%E5%8A%A1)
 * ### [Hystrix使用](https://github.com/william169/note/wiki/Hystrix)
