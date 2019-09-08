@@ -125,7 +125,7 @@ private final HystrixProperty maxQueueSize;
 
 
 
-本地实例
+# 项目实例配置探讨
 
 附：
 停止开发
