@@ -1,5 +1,6 @@
 # 一、Hystrix
 
+Hystrix是Netflix开源的一款容错系统，使使用的系统具体强大的容错能力和鲁棒性。  
 [https://github.com/Netflix/Hystrix](https://github.com/Netflix/Hystrix)
 
 ## 功能说明：
@@ -113,11 +114,24 @@ private final HystrixProperty maxQueueSize;
 * Turbine 集群监控（多个微服务）
 ![Turbine](https://github.com/william169/note/wiki/images/ybp.png)
 # 二、SpringCloud Hystrix组件 
-## 使用方式
-* RestTemplete
-* Feign集成
+## 配置使用
+Maven  
+引入spring-cloud-starter-netflix-hystrix  
+开启Hystrix  
+添加@EnableCircuitBreaker注解来开启Hystrix，也可以直接添加@SpringCloudApplication注解，@SpringCloudApplication包含@SpringBootApplication，@EnableDiscoveryClient，@EnableCircuitBreaker。  
+@DefaultProperties(defaultFallback = "defaultFallback")：设定默认降级方法
+@HystrixCommand(fallbackMethod = "fallback"）：设定某个方法的降级方法
+其中注解中的@HystrixProperty中的参数可以在HystrixCommandProperties类中去查找，关于其属性的含义可以参考官方文档。  
+## Feign中使用Hytrix
+【注】由于在Feign包中已经包含了Hystrix，所以我们不用重新引用Hystrix。
+开启Hystrix功能  
+配置Hystrix参数  
+FeignClient类的注解上添加fallback并指定所需要降级的类，这个类实现FeignClient的接口即可。  
+## Hystrix DashBoard
+Maven：引入spring-cloud-starter-hystrix-dashboard
+开启Hystrix DashBoard：添加@EnableHystrixDashboard注解  
+访问Hystrix DashBoard：访问服务地址+hystrix访问服务地址+hystrix即可访问，例如：http://localhost:8002/hystrix  
 
-## Feign使用方式
 * Feign集成了SpringCloud Ribbon和SpringCloud Hystrix。
 * 如果同时启用Ribbon和Hystrix，需要注意超时配置：
 * 线程池大小设置
