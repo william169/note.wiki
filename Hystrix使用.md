@@ -116,21 +116,23 @@ private final HystrixProperty maxQueueSize;
 # 二、SpringCloud Hystrix组件 
 ## 配置使用
 1. Maven：引入spring-cloud-starter-netflix-hystrix  
-![Turbine](https://github.com/william169/note/wiki/images/WechatIMG279.png)  
+![Maven](https://github.com/william169/note/wiki/images/WechatIMG279.png)  
 2. 开启Hystrix  
 添加@EnableCircuitBreaker注解来开启Hystrix，也可以直接添加@SpringCloudApplication注解，@SpringCloudApplication包含@SpringBootApplication，@EnableDiscoveryClient，@EnableCircuitBreaker。  
-![Turbine](https://github.com/william169/note/wiki/images/WechatIMG280.png)  
+![开启Hystrix](https://github.com/william169/note/wiki/images/WechatIMG280.png)  
 3. 使用
 @DefaultProperties(defaultFallback = "defaultFallback")：设定默认降级方法
 @HystrixCommand(fallbackMethod = "fallback"）：设定某个方法的降级方法
 其中注解中的@HystrixProperty中的参数可以在HystrixCommandProperties类中去查找，关于其属性的含义可以参考官方文档。  
-![Turbine](https://github.com/william169/note/wiki/images/WechatIMG281.png)  
+![使用](https://github.com/william169/note/wiki/images/WechatIMG281.jpeg)  
 ## Feign中使用Hytrix
 【注】由于在Feign包中已经包含了Hystrix，所以我们不用重新引用Hystrix。
 1. 开启Hystrix功能  
-![Turbine](https://github.com/william169/note/wiki/images/WechatIMG282.png)  
+![Turbine](https://github.com/william169/note/wiki/images/WechatIMG282.jpeg)  
 【注】默认关闭的
-
+2. 禁用单个FegionClient的Hystrix的支持  
+3. fallback和fallbackFactory定义的类
+【注】fallbackFactory相当于fallback的增强版，也就是说fallbackFactory的范围更广，到收集异常的边界处了。因此我们是可以利用fallbackFactory属性来打印fallback异常的。
 配置Hystrix参数  
 FeignClient类的注解上添加fallback并指定所需要降级的类，这个类实现FeignClient的接口即可。  
 ## Hystrix DashBoard
