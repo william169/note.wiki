@@ -87,6 +87,7 @@ Maven：引入spring-cloud-starter-hystrix-dashboard
 所以一定要综合根据不同的被调用方的处理能力合理全局和单独配置的服务调用方的Hystrix。  
 
 ## 合理配置方式： 
+![Turbine](https://github.com/william169/note/wiki/images/WechatIMG283.jpeg)  
 1. 超时配置
 【注】Feign集成了SpringCloud Ribbon和SpringCloud Hystrix，需要让 Hystrix 的超时时间大于 Ribbon 的超时时间，否则 Hystrix 命令超时后，该命令直接熔断，重试机制就没有意义了。
 2. 线程池模式的核心线程数配置
