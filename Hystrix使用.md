@@ -79,7 +79,7 @@ Maven：引入spring-cloud-starter-hystrix-dashboard
 开启Hystrix DashBoard：添加@EnableHystrixDashboard注解  
 访问Hystrix DashBoard：访问服务地址+hystrix访问服务地址+hystrix即可访问，例如：http://localhost:8002/hystrix  
 
-# 项目实例问题探讨
+# 三、项目实例问题探讨
 问题1： 配置超时时间为20000ms问题  
 假如某个接口响应时间超过10s，那线程池的线程都在处理这个10个响应无法释放，导致无可用线程处理其他请求，导致所有外部请求都无法响应。  
 所以不能为了认为让系统不超时就配制很大的超时时间，这样会是整个系统都无响应。  
