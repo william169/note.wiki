@@ -75,7 +75,7 @@ HystrixCommand、HystrixObservableCommand（具体使用略）
 ![Turbine](https://github.com/william169/note/wiki/images/WechatIMG283.jpeg)  
 
 ## Hystrix DashBoard
-Maven：引入spring-cloud-starter-hystrix-dashboard
+Maven：引入spring-cloud-starter-hystrix-dashboard  
 开启Hystrix DashBoard：添加@EnableHystrixDashboard注解  
 访问Hystrix DashBoard：访问服务地址+hystrix访问服务地址+hystrix即可访问，例如：http://localhost:8002/hystrix  
 
