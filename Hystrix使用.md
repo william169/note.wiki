@@ -1,4 +1,4 @@
-# 一、Hystrix
+# 一、原生Hystrix
 
 Hystrix是Netflix开源的一款容错系统，使使用的系统具体强大的容错能力和鲁棒性。  
 [https://github.com/Netflix/Hystrix](https://github.com/Netflix/Hystrix)
@@ -71,7 +71,7 @@ HystrixCommand、HystrixObservableCommand（具体使用略）
 ![Turbine](https://github.com/william169/note/wiki/images/WechatIMG289.jpeg)  
 ![Turbine](https://github.com/william169/note/wiki/images/WechatIMG290.jpeg)  
 【注】fallbackFactory相当于fallback的增强版，也就是说fallbackFactory的范围更广，到收集异常的边界处了。因此我们是可以利用fallbackFactory属性来打印fallback异常的。
-4. 配置Hystrix参数  
+4. 配置Hystrix参数（application.yml）  
 ![Turbine](https://github.com/william169/note/wiki/images/WechatIMG283.jpeg)  
 
 ## Hystrix DashBoard
@@ -79,24 +79,26 @@ Maven：引入spring-cloud-starter-hystrix-dashboard
 开启Hystrix DashBoard：添加@EnableHystrixDashboard注解  
 访问Hystrix DashBoard：访问服务地址+hystrix访问服务地址+hystrix即可访问，例如：http://localhost:8002/hystrix  
 
-* Feign集成了SpringCloud Ribbon和SpringCloud Hystrix。
-* 同时启用Ribbon和Hystrix，需要注意超时配置：
-需要让 Hystrix 的超时时间大于 Ribbon 的超时时间，否则 Hystrix 命令超时后，该命令直接熔断，重试机制就没有意义了
-* 线程池大小设置
-* 超时时间设置
+# 项目实例问题探讨
+问题引入：日活上万怎么配置？  
+假如首先保证了被调用服务接口服务200ms以内，那1s1个线程可以处理5个请求，那假如线程池大小为10，则1s内我们的服务支持TPS/QPS为50。  
+所以一定要综合根据不同的被调用方的处理能力合理全局和单独配置的服务调用方的Hystrix。  
+## 合理配置方式： 
+1. 超时配置
+【注】Feign集成了SpringCloud Ribbon和SpringCloud Hystrix，需要让 Hystrix 的超时时间大于 Ribbon 的超时时间，否则 Hystrix 命令超时后，该命令直接熔断，重试机制就没有意义了。
+2. 线程池模式的核心线程数配置
+【注】默认值10个. 建议值:请求高峰时99.5%的平均响应时间 + 向上预留一些即可。
+3、熔断策略参数配置（时间窗口等）
+4. 努力减少自身服务业务的响应时间（cache，NOsql等）
+【注】尽量保证接口服务小于500ms，200左右比较好，大于1s的接口必须优化。
+5. 通过DashBoard监控等工具监控自身服务健康状态  
+【注】通过数据监控有问题的接口服务调用，及时处理。
 
-
-
-# 项目实例配置探讨
-
-附：
-停止开发
-业界替代产品
-
-Alibaba Sentinel
+## 业界替代产品
+【Hystrix停止开发和维护】
+1. Alibaba Sentinel
 Sentinel 是阿里巴巴开源的一款断路器实现，目前在Spring Cloud的孵化器项目Spring Cloud Alibaba中。
-Sentinel本身在阿里内部已经被大规模采用，非常稳定。因此可以作为一个较好的替代品。
-
-Resilience4J
+Sentinel本身在阿里内部已经被大规模采用，非常稳定。因此可以作为一个较好的替代品。 
+2. Resilience4J
 Resilicence4J 这也是Hystrix官方推荐的替代产品。
 Resilicence4j还原生支持Spring Boot 1.x/2.x，而且监控也不像Hystrix一样弄Dashboard/Hystrix等一堆轮子，而是支持和Micrometer（Pivotal开源的监控门面，Spring Boot 2.x中的Actuator就是基于Micrometer的）、prometheus（开源监控系统，来自谷歌的论文）、以及Dropwizard metrics（Spring Boot曾经的模仿对象，类似于Spring Boot）进行整合。
