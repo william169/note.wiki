@@ -4,7 +4,7 @@
 
 # 一、原生Hystrix
 
-Hystrix是Netflix开源的一款容错系统，使使用的系统具体强大的容错能力和鲁棒性。  
+Hystrix是Netflix开源的一款容错系统，使使用的系统具体强大的容错能力和健壮性（鲁棒性）。  
 [https://github.com/Netflix/Hystrix](https://github.com/Netflix/Hystrix)
 
 ## 功能说明：
